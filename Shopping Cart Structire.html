@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Cart</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+
+  <!-- Header -->
+  <header class="bg-blue-600 text-white p-4 flex justify-between items-center">
+    <h1 class="text-2xl font-bold">My Shop</h1>
+    <div>
+      🛒 Cart: <span id="cart-count">0</span>
+    </div>
+  </header>
+
+  <!-- Product List -->
+  <section class="p-6 grid grid-cols-1 md:grid-cols-3 gap-6" id="product-list">
+    <!-- Products will be injected dynamically -->
+  </section>
+
+  <!-- Cart Section -->
+  <section class="p-6 bg-white shadow-md rounded-md max-w-3xl mx-auto mt-6">
+    <h2 class="text-xl font-semibold mb-4">Your Cart</h2>
+    <div id="cart-items" class="space-y-4"></div>
+
+    <!-- Total -->
+    <p class="text-lg font-bold mt-4" id="cart-total">Total: $0.00</p>
+
+    <!-- Promo Code -->
+    <div class="mt-4">
+      <input type="text" id="promo-code" placeholder="Enter Promo Code"
+        class="border p-2 rounded w-2/3" />
+      <button onclick="applyPromoCode()"
+        class="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600">
+        Apply
+      </button>
+      <p id="promo-message" class="mt-2 text-sm"></p>
+    </div>
+
+    <!-- Cart Buttons -->
+    <div class="mt-6 flex gap-4">
+      <button onclick="clearCart()" class="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600">
+        Clear Cart
+      </button>
+      <button class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
+        Checkout
+      </button>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
