@@ -1,0 +1,33 @@
+let totalAmount = 100;   
+let promoApplied = false; // Track if promo is already applied
+
+function applyPromoCode() {
+  const code = document.getElementById("promo-code").value.trim().toLowerCase();
+  const message = document.getElementById("promo-message");
+
+  if (promoApplied) {
+    message.style.color = "red";
+    message.innerText = "Promo code already applied!";
+    return;
+  }
+
+  if (code === "ostad10") {
+    totalAmount = totalAmount * 0.9; // 10% discount
+    promoApplied = true;
+    message.style.color = "green";
+    message.innerText = "Promo code applied! 10% discount.";
+  } 
+  else if (code === "ostad50") {
+    totalAmount = totalAmount * 0.5; // 50% discount
+    promoApplied = true;
+    message.style.color = "green";
+    message.innerText = "Promo code applied! 50% discount.";
+  } 
+  else {
+    message.style.color = "red";
+    message.innerText = "Invalid Promo Code";
+    return;
+  }
+
+  document.getElementById("cart-total").innerText = `Total: $${totalAmount.toFixed(2)}`;
+}
